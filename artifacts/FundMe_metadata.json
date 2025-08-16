@@ -7,9 +7,52 @@
 		"abi": [
 			{
 				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
 				"name": "fund",
 				"outputs": [],
 				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "funders",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "getAmountFunded",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
 				"type": "function"
 			},
 			{
@@ -59,6 +102,19 @@
 			},
 			{
 				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
 				"name": "withdraw",
 				"outputs": [],
 				"stateMutability": "nonpayable",
@@ -101,11 +157,11 @@
 			]
 		},
 		"fund-me.sol": {
-			"keccak256": "0x2963f7a30ad1d7b9b45e8a01930477722de4a795a77e893e10e99096562a2def",
+			"keccak256": "0x59baa3b52b3283f90105ce9d8865eb508faba554c77219463a072dd1cb279fd7",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://c60b442e43fb22045fe4049f29c8a706c62d9b8d229bd213707bfcf09f6dc8c9",
-				"dweb:/ipfs/QmS5MDCkU3BisbYDuUkmpNHjj3JRtwiZbqpf49j1oXURB8"
+				"bzz-raw://60da51aaec5b26d2d596bf62a6e79327616de0c9bc463113e4dadc62103360d9",
+				"dweb:/ipfs/QmdpBMhTYXYgjTfBEA2o5HJhkdqKM1bY2XyP2rHpWGaFWL"
 			]
 		}
 	},

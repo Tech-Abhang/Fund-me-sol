@@ -10,6 +10,12 @@ contract FundMe {
     address[] public funders;
     mapping(address => uint) public getAmountFunded ; 
 
+    address public owner ;
+    //constructor is a function which is called everytime in deployment
+    constructor() { 
+        owner = msg.sender ;
+    }
+
     function fund () public payable {
         // Allow users to send eth - payable keyword
         //atleast one eth setting minimum eth to send
@@ -32,11 +38,33 @@ contract FundMe {
         return ethAmountInUsd;
     }
 
-    function withdraw () public {
+    function withdraw () public onlyOwner {
         for(uint256 fundIndex = 0 ; fundIndex < funders.length ; fundIndex++){
             address funder = funders[fundIndex] ;
             getAmountFunded[funder] = 0 ; 
         }
+        funders = new address[](0) ; 
+
+        // // tranfer (if fails error and revert the transaction)
+        // // msg.sender = address
+        // // payable(msg.sender) = payable address
+        // payable(msg.sender).transfer(address(this).balance);
+
+        // //send (if fails returns boolean but doesnot revert the transaction)
+        // bool sendSuccess = payable(msg.sender).send(address(this).balance) ; 
+        // //require will revert the transaction
+        // require(sendSuccess, "send failed");
+
+        //call (returns boolean like send and allows us to use )
+        (bool callSuccess , ) = payable(msg.sender).call{value:address(this).balance}("");
+        require(callSuccess,"send failed");
+
     }
 
+
+    //modifier is morelike middleware
+    modifier onlyOwner() {
+        require(msg.sender == owner , "Sender not owner") ; 
+        _; //similar to next in middleware , it shows whenever withdraw function is called require is called then the rest of the function.
+    }
 }
